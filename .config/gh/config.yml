@@ -16,6 +16,7 @@ aliases:
     ls: pr list
     view: pr view
 
+    # zuul ci gating
     merge: pr edit --add-label merge
     unmerge: pr edit --remove-label merge
     wip: pr edit --add-label wip
@@ -23,10 +24,16 @@ aliases:
     wait-before-merge: pr edit --add-label wait-before-merge
     unwait-before-merge: pr edit --remove-label wait-before-merge
 
+    # zuul ci pipeline helpers
     retest: pr comment --body 'retest'
     regate: pr comment --body 'regate'
     repost: pr comment --body 'repost'
     recheck: pr comment --body 'recheck'
+
+    # arbitrary comment
+    comment: pr comment --body
+    # for zuul ci "Depends-on: https://<vcs/<orga>/<repo>/pull/<id>
+    body: pr edit --body
 # The path to a unix socket through which send HTTP connections. If blank, HTTP traffic will be handled by net/http.DefaultTransport.
 http_unix_socket:
 # What web browser gh should use when opening URLs. If blank, will refer to environment.
